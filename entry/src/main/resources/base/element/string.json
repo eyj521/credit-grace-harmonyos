@@ -1,0 +1,32 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "信用卡免息期"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "信用卡免息期"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "信用卡免息期"
+    },
+    {
+      "name": "EntryFormAbility_desc",
+      "value": "信用卡免息期桌面卡片"
+    },
+    {
+      "name": "EntryFormAbility_label",
+      "value": "信用卡免息期"
+    },
+    {
+      "name": "form_display_name",
+      "value": "今天刷哪张卡"
+    },
+    {
+      "name": "form_desc",
+      "value": "显示今天刷哪张信用卡免息最长、最近还款日倒计时"
+    }
+  ]
+}

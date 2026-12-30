@@ -1,0 +1,88 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#050B1A"
+    },
+    {
+      "name": "page_bg",
+      "value": "#050B1A"
+    },
+    {
+      "name": "card_bg",
+      "value": "#4D1A2B4A"
+    },
+    {
+      "name": "input_bg",
+      "value": "#40243A5E"
+    },
+    {
+      "name": "text_primary",
+      "value": "#F5F8FF"
+    },
+    {
+      "name": "text_secondary",
+      "value": "#B9C8E2"
+    },
+    {
+      "name": "text_tertiary",
+      "value": "#8FA3C4"
+    },
+    {
+      "name": "placeholder",
+      "value": "#8FA3C4"
+    },
+    {
+      "name": "accent",
+      "value": "#0A59F7"
+    },
+    {
+      "name": "on_accent",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "btn_secondary_bg",
+      "value": "#59243A5E"
+    },
+    {
+      "name": "btn_secondary_text",
+      "value": "#F5F8FF"
+    },
+    {
+      "name": "btn_danger_bg",
+      "value": "#4D5E1A22"
+    },
+    {
+      "name": "warn",
+      "value": "#FF7A7A"
+    },
+    {
+      "name": "badge_bg",
+      "value": "#1B7A43"
+    },
+    {
+      "name": "badge_text",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "form_bg",
+      "value": "#CC0B1A33"
+    },
+    {
+      "name": "form_title",
+      "value": "#F5F8FF"
+    },
+    {
+      "name": "form_sub",
+      "value": "#B9C8E2"
+    },
+    {
+      "name": "form_accent",
+      "value": "#0A59F7"
+    },
+    {
+      "name": "form_warn",
+      "value": "#D32F2F"
+    }
+  ]
+}

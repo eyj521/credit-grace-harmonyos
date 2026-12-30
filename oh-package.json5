@@ -1,0 +1,11 @@
+{
+  "modelVersion": "5.0.3",
+  "name": "credit-grace",
+  "version": "1.0.0",
+  "description": "信用卡免息期小工具",
+  "main": "",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {},
+  "devDependencies": {}
+}
