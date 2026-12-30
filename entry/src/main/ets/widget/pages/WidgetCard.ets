@@ -97,9 +97,10 @@ struct WidgetCard {
     .height('100%')
     .padding(14)
     .alignItems(HorizontalAlign.Start)
-    .backgroundColor('#0B1A33')
-    .border({ width: 1, color: '#59FFFFFF' })
-    .borderRadius(16)
+    .linearGradient({ angle: 145, colors: [['#2A3D5C', 0.0], ['#101E36', 0.45], ['#050B1A', 1.0]] })
+    .border({ width: 1, color: '#66FFFFFF' })
+    .borderRadius(24)
+    .shadow({ radius: 20, color: '#66000000', offsetY: 6 })
     .onClick(() => {
       postCardAction(this, {
         action: 'router',
