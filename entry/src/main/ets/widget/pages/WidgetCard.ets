@@ -97,8 +97,7 @@ struct WidgetCard {
     .height('100%')
     .padding(14)
     .alignItems(HorizontalAlign.Start)
-    .backgroundColor($r('app.color.form_bg'))
-    .backgroundBlurStyle(BlurStyle.Regular)
+    .backgroundColor('#0B1A33')
     .border({ width: 1, color: '#59FFFFFF' })
     .borderRadius(16)
     .onClick(() => {
