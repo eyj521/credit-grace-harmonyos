@@ -1,4 +1,4 @@
-import { bankColor, bankShort } from '../common/BankIcon';
+import { BankLogo } from '../common/BankLogo';
 import { common } from '@kit.AbilityKit';
 import { preferences } from '@kit.ArkData';
 import { formBindingData, formProvider } from '@kit.FormKit';
@@ -488,11 +488,7 @@ struct Index {
           ForEach(this.computedList(), (item: Computed, index: number) => {
             Column() {
               Row() {
-                Stack() {
-                  Circle({ width: 40, height: 40 }).fill(bankColor(item.card.name))
-                    .stroke('#66FFFFFF').strokeWidth(1)
-                  Text(bankShort(item.card.name)).fontSize(18).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
-                }.width(40).height(40).margin({ right: 12 })
+                BankLogo({ name: item.card.name, size: 40 }).margin({ right: 12 })
                 Text(item.card.name).fontSize(18).fontWeight(FontWeight.Bold)
                   .fontColor($r('app.color.text_primary')).layoutWeight(1)
                 if (index === 0 && this.cards.length > 1) {

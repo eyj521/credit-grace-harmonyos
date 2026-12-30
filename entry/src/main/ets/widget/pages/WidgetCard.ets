@@ -1,4 +1,4 @@
-import { bankColor, bankShort } from '../../common/BankIcon';
+import { BankLogo } from '../../common/BankLogo';
 let storage: LocalStorage = new LocalStorage();
 
 @Entry(storage)
@@ -35,11 +35,7 @@ struct WidgetCard {
 
       if (this.hasCard) {
         Row() {
-          Stack() {
-            Circle({ width: 30, height: 30 }).fill(bankColor(this.bestName))
-              .stroke('#66FFFFFF').strokeWidth(1)
-            Text(bankShort(this.bestName)).fontSize(14).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
-          }.width(30).height(30).margin({ right: 8 })
+          BankLogo({ name: this.bestName, size: 30 }).margin({ right: 8 })
           Text(this.bestName)
           .fontSize(this.dimension === 3 ? 19 : 16)
           .fontWeight(FontWeight.Bold)

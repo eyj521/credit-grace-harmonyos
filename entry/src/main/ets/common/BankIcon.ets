@@ -30,3 +30,29 @@ export function bankShort(name: string): string {
   if (name.indexOf('邮政') >= 0) { return '邮'; }
   return name.length > 0 ? name.substring(0, 1) : '卡';
 }
+export function bankLogoKey(name: string): string {
+  if (name.indexOf('工商') >= 0) { return 'icbc'; }
+  if (name.indexOf('建设') >= 0) { return 'ccb'; }
+  if (name.indexOf('农业') >= 0) { return 'abc'; }
+  if (name.indexOf('中国银行') >= 0) { return 'boc'; }
+  if (name.indexOf('交通') >= 0) { return 'bocom'; }
+  if (name.indexOf('招商') >= 0) { return 'cmb'; }
+  if (name.indexOf('民生') >= 0) { return 'cmbc'; }
+  if (name.indexOf('兴业') >= 0) { return 'cib'; }
+  if (name.indexOf('浦发') >= 0 || name.indexOf('浦东') >= 0) { return 'spdb'; }
+  if (name.indexOf('中信') >= 0) { return 'citic'; }
+  if (name.indexOf('光大') >= 0) { return 'ceb'; }
+  if (name.indexOf('平安') >= 0) { return 'pab'; }
+  if (name.indexOf('华夏') >= 0) { return 'hxb'; }
+  if (name.indexOf('广发') >= 0) { return 'cgb'; }
+  if (name.indexOf('邮政') >= 0 || name.indexOf('邮储') >= 0) { return 'psbc'; }
+  if (name.indexOf('济宁') >= 0) { return 'jining'; }
+  if (name.indexOf('青岛') >= 0) { return 'qd'; }
+  if (name.indexOf('齐鲁') >= 0) { return 'qilu'; }
+  if (name.indexOf('日照') >= 0) { return 'rz'; }
+  if (name.indexOf('山东') >= 0 && (name.indexOf('农村') >= 0 || name.indexOf('农商') >= 0)) { return 'sdrc'; }
+  if (name.indexOf('浙商') >= 0) { return 'czb'; }
+  if (name.indexOf('渤海') >= 0) { return 'bhb'; }
+  if (name.indexOf('恒丰') >= 0) { return 'hf'; }
+  return '';
+}
