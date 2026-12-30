@@ -44,6 +44,7 @@ hvigorw assembleHap --mode module -p product=default -p buildMode=debug
 
 ## 版本
 
+- v1.1.3：黑卡玻璃边框大字「信用卡」图标。
 - v1.1.0：深蓝星空玻璃拟态界面（毛玻璃卡片、光晕渐变底），桌面小组件同步玻璃化。
 - v1.0.8：删除邮箱导入，改为本机离线图片识别账单；桌面小组件。
 
