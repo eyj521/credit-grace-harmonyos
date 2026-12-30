@@ -1,3 +1,4 @@
+import { bankColor, bankShort } from '../../common/BankIcon';
 let storage: LocalStorage = new LocalStorage();
 
 @Entry(storage)
@@ -33,13 +34,20 @@ struct WidgetCard {
       .width('100%')
 
       if (this.hasCard) {
-        Text(this.bestName)
+        Row() {
+          Stack() {
+            Circle({ width: 30, height: 30 }).fill(bankColor(this.bestName))
+              .stroke('#66FFFFFF').strokeWidth(1)
+            Text(bankShort(this.bestName)).fontSize(14).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
+          }.width(30).height(30).margin({ right: 8 })
+          Text(this.bestName)
           .fontSize(this.dimension === 3 ? 19 : 16)
           .fontWeight(FontWeight.Bold)
           .fontColor($r('app.color.form_title'))
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .margin({ top: 8 })
+        }.margin({ top: 8 })
         Row() {
           Text(`免息 ${this.bestDays}`)
             .fontSize(this.dimension === 3 ? 28 : 23)
