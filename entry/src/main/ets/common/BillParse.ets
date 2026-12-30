@@ -128,12 +128,12 @@ export function parseBillText(subject: string, body: string): ParsedBill {
   if (m !== null) { bill.dueDate = `${m[1]}年${parseInt(m[2])}月${parseInt(m[3])}日`; }
 
   // 应还金额
-  m = /(?:本期应还(?:款)?(?:金额|额)?|应还(?:款)?(?:金额|额)|账单金额|应还款额|本期账单金额|还款金额)[^0-9]{0,10}(?:RMB|CNY|人民币|￥|¥)?\s*([0-9,]+\.[0-9]{2})/.exec(text);
+  m = /(?:本期待还|本期应还(?:款)?(?:金额|额)?|应还(?:款)?(?:金额|额)|账单金额|应还款额|本期账单金额|还款金额)[^0-9]{0,10}(?:RMB|CNY|人民币|￥|¥)?\s*([0-9,]+\.[0-9]{2})/.exec(text);
   if (m === null) {
     m = /(?:本期应还|应还金额|账单金额)[^0-9]{0,10}(?:RMB|CNY|人民币|￥|¥)\s*([0-9,]+(?:\.[0-9]{1,2})?)/.exec(text);
   }
   if (m !== null) { bill.amount = m[1]; }
-  m = /(?:最低还款(?:额|金额)?|最低应还(?:款)?(?:额|金额)?)[^0-9]{0,10}(?:RMB|CNY|人民币|￥|¥)?\s*([0-9,]+\.[0-9]{2})/.exec(text);
+  m = /(?:最低待还|最低还款(?:额|金额)?|最低应还(?:款)?(?:额|金额)?)[^0-9]{0,10}(?:RMB|CNY|人民币|￥|¥)?\s*([0-9,]+\.[0-9]{2})/.exec(text);
   if (m !== null) { bill.minAmount = m[1]; }
 
   // 截图常见格式兜底：账单日12月5日 / 还款日01月10日（无年份）
@@ -153,8 +153,26 @@ export function parseBillText(subject: string, body: string): ParsedBill {
   }
   // 应还金额整数兜底：应还金额 ¥1234 / 本期应还1234元
   if (bill.amount.length === 0) {
-    m = /(?:本期应还(?:款)?(?:金额|额)?|应还(?:款)?(?:金额|额)|账单金额|还款金额)[^0-9]{0,10}(?:RMB|CNY|人民币|¥)?\s*([0-9,]+(?:\.[0-9]{1,2})?)/.exec(text);
+    m = /(?:本期待还|本期应还(?:款)?(?:金额|额)?|应还(?:款)?(?:金额|额)|账单金额|还款金额)[^0-9]{0,10}(?:RMB|CNY|人民币|¥)?\s*([0-9,]+(?:\.[0-9]{1,2})?)/.exec(text);
     if (m !== null) { bill.amount = m[1]; }
+  }
+
+  // MM/DD 格式：最后还款日01/13 账单日01/24
+  if (bill.dueDay === 0) {
+    m = /(?:到期还款日|最后还款日|还款到期日|还款日)[^0-9]{0,6}\d{1,2}\/(\d{1,2})/.exec(text);
+    if (m !== null) { const d: number = parseInt(m[1]); if (d >= 1 && d <= 31) { bill.dueDay = d; } }
+  }
+  if (bill.billDay === 0) {
+    m = /(?:账单日|出账日|结账日)[^0-9]{0,6}\d{1,2}\/(\d{1,2})/.exec(text);
+    if (m !== null) { const d: number = parseInt(m[1]); if (d >= 1 && d <= 31) { bill.billDay = d; } }
+  }
+  if (bill.amount.length === 0) {
+    m = /(?:本期待还|本期应还|应还金额|账单金额)[\s\S]{0,30}?(?:¥|￥)\s*([0-9,]+\.[0-9]{2})/.exec(text);
+    if (m !== null) { bill.amount = m[1]; }
+  }
+  if (bill.minAmount.length === 0) {
+    m = /(?:最低待还|最低还款|最低应还)[\s\S]{0,20}?(?:¥|￥)\s*([0-9,]+\.[0-9]{2})/.exec(text);
+    if (m !== null) { bill.minAmount = m[1]; }
   }
 
   // 卡尾号（只取尾号，不存完整卡号）
