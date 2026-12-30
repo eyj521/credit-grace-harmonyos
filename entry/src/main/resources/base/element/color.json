@@ -66,23 +66,23 @@
     },
     {
       "name": "form_bg",
-      "value": "#D9FFFFFF"
+      "value": "#E60B1A33"
     },
     {
       "name": "form_title",
-      "value": "#182431"
+      "value": "#F5F8FF"
     },
     {
       "name": "form_sub",
-      "value": "#5C6670"
+      "value": "#B9C8E2"
     },
     {
       "name": "form_accent",
-      "value": "#0A59F7"
+      "value": "#5EA0FF"
     },
     {
       "name": "form_warn",
-      "value": "#D32F2F"
+      "value": "#FF7A7A"
     }
   ]
 }
