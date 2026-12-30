@@ -388,7 +388,7 @@ struct Index {
             }.margin({ top: 20 })
           }
           .padding(20).backgroundColor($r('app.color.card_bg')).borderRadius(24).width('100%')
-            .backgroundBlurStyle(BlurStyle.Regular)
+            .backgroundBlurStyle(BlurStyle.Thick)
             .border({ width: 1, color: '#59FFFFFF' })
             .shadow({ radius: 24, color: '#1F0A2A5E', offsetY: 8 })
           .alignItems(HorizontalAlign.Start)
@@ -476,7 +476,7 @@ struct Index {
                 .borderRadius(22).fontSize(15)
             }
             .padding(20).backgroundColor($r('app.color.card_bg')).borderRadius(24).width('100%')
-            .backgroundBlurStyle(BlurStyle.Regular)
+            .backgroundBlurStyle(BlurStyle.Thick)
             .border({ width: 1, color: '#59FFFFFF' })
             .shadow({ radius: 24, color: '#1F0A2A5E', offsetY: 8 })
             .margin({ top: 14 }).alignItems(HorizontalAlign.Start)
@@ -488,7 +488,7 @@ struct Index {
           ForEach(this.computedList(), (item: Computed, index: number) => {
             Column() {
               Row() {
-                BankLogo({ bankName: item.card.name, logoSize: 40 }).margin({ right: 12 })
+                BankLogo({ bankName: item.card.name, logoSize: 26 }).margin({ right: 12 })
                 Text(item.card.name).fontSize(18).fontWeight(FontWeight.Bold)
                   .fontColor($r('app.color.text_primary')).layoutWeight(1)
                 if (index === 0 && this.cards.length > 1) {
@@ -527,7 +527,7 @@ struct Index {
               }.margin({ top: 14 })
             }
             .padding(20).backgroundColor($r('app.color.card_bg')).borderRadius(24).width('100%')
-            .backgroundBlurStyle(BlurStyle.Regular)
+            .backgroundBlurStyle(BlurStyle.Thick)
             .border({ width: 1, color: '#59FFFFFF' })
             .shadow({ radius: 24, color: '#1F0A2A5E', offsetY: 8 })
             .margin({ top: 14 })
