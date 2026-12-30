@@ -13,7 +13,8 @@ export interface GrayImage {
 }
 
 export async function decodeToGray(uri: string): Promise<GrayImage> {
-  const src: image.ImageSource = image.createImageSource(uri);
+  const file: fileIo.File = fileIo.openSync(uri, fileIo.OpenMode.READ_ONLY);
+  const src: image.ImageSource = image.createImageSource(file.fd);
   const pm: image.PixelMap = await src.createPixelMap({
     desiredPixelFormat: image.PixelMapFormat.RGBA_8888
   });
@@ -42,6 +43,7 @@ export async function decodeToGray(uri: string): Promise<GrayImage> {
   }
   pm.release();
   src.release();
+  fileIo.closeSync(file);
   return { data: gray.buffer as ArrayBuffer, width: w, height: h };
 }
 
