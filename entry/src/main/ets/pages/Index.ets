@@ -387,7 +387,7 @@ struct Index {
                 .borderRadius(24).fontSize(16)
             }.margin({ top: 20 })
           }
-          .padding(20).backgroundColor($r('app.color.card_bg')).borderRadius(24).width('100%')
+          .padding(20).backgroundColor($r('app.color.card_bg')).linearGradient({ angle: 145, colors: [['#59FFFFFF', 0.0], ['#1AFFFFFF', 0.45], ['#0D7AB8FF', 1.0]] }).borderRadius(24).width('100%')
             .backgroundBlurStyle(BlurStyle.Thick)
             .border({ width: 1, color: '#59FFFFFF' })
             .shadow({ radius: 24, color: '#1F0A2A5E', offsetY: 8 })
@@ -475,7 +475,7 @@ struct Index {
                 .fontColor($r('app.color.btn_secondary_text'))
                 .borderRadius(22).fontSize(15)
             }
-            .padding(20).backgroundColor($r('app.color.card_bg')).borderRadius(24).width('100%')
+            .padding(20).backgroundColor($r('app.color.card_bg')).linearGradient({ angle: 145, colors: [['#59FFFFFF', 0.0], ['#1AFFFFFF', 0.45], ['#0D7AB8FF', 1.0]] }).borderRadius(24).width('100%')
             .backgroundBlurStyle(BlurStyle.Thick)
             .border({ width: 1, color: '#59FFFFFF' })
             .shadow({ radius: 24, color: '#1F0A2A5E', offsetY: 8 })
@@ -488,7 +488,7 @@ struct Index {
           ForEach(this.computedList(), (item: Computed, index: number) => {
             Column() {
               Row() {
-                BankLogo({ bankName: item.card.name, logoSize: 26 }).margin({ right: 12 })
+                BankLogo({ bankName: item.card.name, logoSize: 20 }).margin({ right: 12 })
                 Text(item.card.name).fontSize(18).fontWeight(FontWeight.Bold)
                   .fontColor($r('app.color.text_primary')).layoutWeight(1)
                 if (index === 0 && this.cards.length > 1) {
@@ -526,7 +526,7 @@ struct Index {
                   .borderRadius(18).height(36).padding({ left: 20, right: 20 })
               }.margin({ top: 14 })
             }
-            .padding(20).backgroundColor($r('app.color.card_bg')).borderRadius(24).width('100%')
+            .padding(20).backgroundColor($r('app.color.card_bg')).linearGradient({ angle: 145, colors: [['#59FFFFFF', 0.0], ['#1AFFFFFF', 0.45], ['#0D7AB8FF', 1.0]] }).borderRadius(24).width('100%')
             .backgroundBlurStyle(BlurStyle.Thick)
             .border({ width: 1, color: '#59FFFFFF' })
             .shadow({ radius: 24, color: '#1F0A2A5E', offsetY: 8 })
