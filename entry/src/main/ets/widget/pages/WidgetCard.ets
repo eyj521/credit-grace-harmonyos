@@ -35,7 +35,7 @@ struct WidgetCard {
 
       if (this.hasCard) {
         Row() {
-          BankLogo({ name: this.bestName, size: 30 }).margin({ right: 8 })
+          BankLogo({ bankName: this.bestName, size: 30 }).margin({ right: 8 })
           Text(this.bestName)
           .fontSize(this.dimension === 3 ? 19 : 16)
           .fontWeight(FontWeight.Bold)

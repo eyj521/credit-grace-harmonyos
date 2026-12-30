@@ -488,7 +488,7 @@ struct Index {
           ForEach(this.computedList(), (item: Computed, index: number) => {
             Column() {
               Row() {
-                BankLogo({ name: item.card.name, size: 40 }).margin({ right: 12 })
+                BankLogo({ bankName: item.card.name, size: 40 }).margin({ right: 12 })
                 Text(item.card.name).fontSize(18).fontWeight(FontWeight.Bold)
                   .fontColor($r('app.color.text_primary')).layoutWeight(1)
                 if (index === 0 && this.cards.length > 1) {
